@@ -189,6 +189,7 @@ def page(title, description, canonical, body, extra_head=""):
       <a class="brand" href="/">Vijayasri Iyer<span>.</span></a>
       <nav>
         <a class="m" href="/#work">Work</a>
+        <a class="m" href="/ai-safety/">AI safety</a>
         <a href="/#experience">Experience</a>
         <a href="/#research">Research</a>
         <a class="m" href="/blog/">Writing</a>
