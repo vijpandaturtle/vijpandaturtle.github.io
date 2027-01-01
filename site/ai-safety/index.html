@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#dceaff">
+  <title>AI safety · Vijayasri Iyer</title>
+  <meta name="description" content="Vijayasri Iyer's AI safety work: open-source tools for checking interpretability and safety probes, with a focus on vision-language models.">
+  <meta property="og:title" content="AI safety · Vijayasri Iyer">
+  <meta property="og:description" content="Open-source tools for checking interpretability and safety probes, with a focus on vision-language models.">
+  <meta property="og:url" content="https://vijpandaturtle.github.io/ai-safety/">
+  <link rel="canonical" href="https://vijpandaturtle.github.io/ai-safety/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/">Vijayasri Iyer<span>.</span></a>
+      <nav>
+        <a class="m" href="/#work">Work</a>
+        <a class="m" href="/ai-safety/">AI safety</a>
+        <a href="/#experience">Experience</a>
+        <a href="/#research">Research</a>
+        <a class="m" href="/blog/">Writing</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap blog">
+    <section class="blog-head">
+      <h1>AI safety</h1>
+      <p class="lede">
+        When we look inside a model to check that it's safe, how do we know we can trust what we see?
+        That question is behind all of my safety work. I build open-source tools that test interpretability
+        and safety claims before anyone relies on them, with a focus on <strong>vision-language models</strong>.
+        I came to this from autonomous driving perception, where a model that reads a sticker instead of a
+        stop sign is a safety problem, not a curiosity.
+      </p>
+      <div class="links">
+        <a class="btn primary" href="#projects">Projects</a>
+        <a class="btn" href="#writing">Writing</a>
+        <a class="btn" href="https://www.youtube.com/@VijayasriIyer">YouTube</a>
+        <a class="btn" href="https://github.com/vijpandaturtle">GitHub</a>
+      </div>
+    </section>
+
+    <section class="post-group">
+      <h2>How the pieces fit</h2>
+      <p class="lede">
+        I think of my three projects as one pipeline. <strong>Lever</strong> reads what a model represents and
+        what it actually uses. <strong>Seesaw</strong> puts agents on top of that to plan, run and critique
+        interpretability experiments. <strong>Plumb</strong> is the smallest piece: it takes one safety probe
+        and checks whether it reads the behaviour it claims to, or a shortcut like text length.
+        Every result is compared with the best way to do the same job without looking inside the model,
+        so it's clear whether interpretability actually helped.
+      </p>
+    </section>
+
+    <section id="projects" class="post-group">
+      <h2>Projects</h2>
+      <div class="cards">
+        <article class="card feature">
+          <div class="card-top"><div class="tags"><span class="tag">Agents</span><span class="tag">Interpretability</span><span class="tag">Open source</span></div><span class="meta">Active</span></div>
+          <h3><a href="https://github.com/vijpandaturtle/seesaw">Seesaw ↗</a></h3>
+          <p>A multi-agent system for mechanistic interpretability research. <em>Scout</em> turns a question into a plan, <em>Lens</em> runs the experiments, and <em>Quill</em> critiques the results like a reviewer looking for the shortcut. I approve each stage before the next one runs, and every result is labelled with how strong its evidence is.</p>
+          <p>In my first benchmark, a prompt-injection probe scored 96–99% on its own dataset across Qwen2.5 and Llama-3.2 models. On data from other authors it lost: text length alone scored 95–96% against the probe's 85–89%, and bag-of-words scored 72% against 55–56% on jailbreaks. That's exactly the kind of quiet failure Seesaw exists to catch.</p>
+          <p class="note"><a href="https://github.com/vijpandaturtle/seesaw/blob/main/docs/results/safety-monitor.md">Benchmark write-up</a> · <a href="/blog/#building-seesaw">Build log series</a> · LangGraph · MCP · TransformerLens</p>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><div class="tags"><span class="tag">Multimodal</span><span class="tag">Interpretability</span></div><span class="meta">Active</span></div>
+          <h3><a href="https://vijpandaturtle.github.io/lever-interp/">Lever ↗</a></h3>
+          <p>A library for the mechanistic interpretability and safety of vision-language models, built up in stages: CLIP, then LLaVA, then Qwen-VL, then VLM-based driving models. It covers lenses, attribution, activation patching, ablation, steering and model diffing, on plain PyTorch hooks.</p>
+          <p>First result: stamp the wrong class name on an image, and CLIP follows the text 58% of the time while SigLIP follows it 41%. Both read the text equally well; they differ in how much they trust it.</p>
+          <p class="note"><a href="https://github.com/vijpandaturtle/lever-interp">Code</a> · 16-point gap, 95% CI [12, 21]</p>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><div class="tags"><span class="tag">Probes</span><span class="tag">Open source</span></div><span class="meta">Early release</span></div>
+          <h3><a href="https://github.com/vijpandaturtle/plumb">Plumb ↗</a></h3>
+          <p>Check whether your probe is true. A probe that scores 99% on its own dataset may be reading the text's length, its topic or one giveaway word. Plumb tests an activation probe on texts from somewhere else, compares it with classifiers that only read the text, and gives one of four verdicts, from <code>no_signal</code> to <code>monitor_works</code>.</p>
+          <p>It grew out of Seesaw and only needs torch, so it works with activations from any tool.</p>
+          <p class="note"><a href="https://github.com/vijpandaturtle/plumb">Code</a> · Python · Apache 2.0</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="writing" class="post-group">
+      <h2>Writing</h2>
+      <p class="lede">I write build logs as I go, including what didn't work. Everything is also on <a href="https://mindsandai.substack.com">Substack</a>.</p>
+      <ul class="post-list">
+        <li><a href="/blog/#building-seesaw"><span class="post-date">2026</span><span class="post-title">Building Seesaw: Agentic AI for AI Safety Research</span><span class="post-excerpt">A seven-part build log, from the literature review and agent design to using Seesaw on real questions</span></a></li>
+        <li><a href="/blog/#ai-alignment"><span class="post-date">2025</span><span class="post-title">Navigating the Landscape of AI Alignment</span><span class="post-excerpt">A four-part overview of the field of AI alignment, its components and techniques</span></a></li>
+        <li><a href="/blog/an-introduction-to-ai-misalignment/"><span class="post-date">Apr 2025</span><span class="post-title">AI Safety: An Introduction to AI Misalignment</span><span class="post-excerpt">The types of misalignment, and the risks and challenges that come with them</span></a></li>
+      </ul>
+    </section>
+
+    <section class="post-group">
+      <h2>In public</h2>
+      <div class="two-col">
+        <div>
+          <ul class="pubs">
+            <li><span class="venue">LinkedIn</span> <a href="https://linkedin.com/in/vijayasriiyer">100 days of AI safety</a><span class="authors">A daily series on practical AI safety, built around what I'm learning with Seesaw and Lever.</span></li>
+            <li><span class="venue">YouTube</span> <a href="https://www.youtube.com/@VijayasriIyer">AI safety walkthroughs</a><span class="authors">Short walkthroughs of papers, models and safety techniques.</span></li>
+          </ul>
+        </div>
+        <div>
+          <ul class="pubs">
+            <li><span class="venue">In progress</span> A hands-on AI safety &amp; security course<span class="authors">Text-based lessons and labs, with tracks on multimodal and edge systems.</span></li>
+            <li><span class="venue">Background</span> AI Safety Fundamentals, Technical Alignment<span class="authors">BlueDot Impact.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="post-group">
+      <h2>Get in touch</h2>
+      <p class="lede">I'm happy to talk about interpretability, safety probes and multimodal safety, or to hear from anyone who tries these tools. <a href="/#contact">Contact details are on my homepage.</a></p>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>© Vijayasri Iyer</span>
+    <a href="/">Back to homepage</a>
+  </footer>
+</body>
+</html>
